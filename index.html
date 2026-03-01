@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SereneFlow Yoga • Online Small Group Classes</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#home" aria-label="Go to home">
+        <span class="brand__logo">🧘‍♀️</span>
+        <span class="brand__text">SereneFlow <span>Yoga</span></span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#classes">Classes</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="btn btn--small">Join Now</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+        <button class="icon-btn burger" id="burger" aria-label="Open menu" title="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__panel">
+      <div class="drawer__head">
+        <strong>Menu</strong>
+        <button class="icon-btn" id="closeDrawer" aria-label="Close menu">✕</button>
+      </div>
+      <a href="#classes" class="drawer__link">Classes</a>
+      <a href="#schedule" class="drawer__link">Schedule</a>
+      <a href="#pricing" class="drawer__link">Pricing</a>
+      <a href="#faq" class="drawer__link">FAQ</a>
+      <a href="#contact" class="drawer__link btn btn--block">Join Now</a>
+    </div>
+    <div class="drawer__backdrop" id="drawerBackdrop"></div>
+  </div>
+
+  <!-- Hero -->
+  <main id="home">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="pill">Online • Interactive • Small Group</p>
+          <h1>Feel lighter, calmer, and stronger — one session at a time.</h1>
+          <p class="lead">
+            Real-time posture correction, personalized guidance, and friendly community.
+            Perfect for beginners and busy schedules.
+          </p>
+
+          <div class="hero__cta">
+            <a class="btn" href="#pricing">See Plans</a>
+            <button class="btn btn--ghost" id="scrollToClasses">Explore Classes</button>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="stat__num">8–12</div>
+              <div class="stat__label">students per class</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num">Live</div>
+              <div class="stat__label">posture feedback</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num">Beginner</div>
+              <div class="stat__label">friendly</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__card">
+          <div class="card card--glass">
+            <h3>Book a Free Trial</h3>
+            <p class="muted">Try one small-group class and feel the difference.</p>
+            <form id="trialForm" class="form">
+              <label>
+                Name
+                <input type="text" name="name" placeholder="Your name" required/>
+              </label>
+              <label>
+                Email
+                <input type="email" name="email" placeholder="you@example.com" required/>
+              </label>
+              <label>
+                Goal
+                <select name="goal" required>
+                  <option value="" selected disabled>Select your goal</option>
+                  <option>Flexibility</option>
+                  <option>Weight loss</option>
+                  <option>Stress relief</option>
+                  <option>Strength & tone</option>
+                </select>
+              </label>
+              <button class="btn btn--block" type="submit">Reserve Spot</button>
+              <p class="tiny muted" id="trialMsg" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Classes -->
+    <section class="section" id="classes">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2>Choose your vibe</h2>
+            <p class="muted">Filter classes by your goal. Mix and match anytime.</p>
+          </div>
+
+          <div class="filter">
+            <button class="chip is-active" data-filter="all">All</button>
+            <button class="chip" data-filter="beginner">Beginner</button>
+            <button class="chip" data-filter="strength">Strength</button>
+            <button class="chip" data-filter="relax">Relax</button>
+            <button class="chip" data-filter="flexibility">Flexibility</button>
+          </div>
+        </div>
+
+        <div class="grid" id="classGrid">
+          <!-- Card 1 -->
+          <article class="class-card" data-tags="beginner relax">
+            <div class="class-card__top">
+              <span class="badge">Beginner</span>
+              <span class="duration">45 min</span>
+            </div>
+            <h3>Gentle Flow</h3>
+            <p class="muted">Slow pace, perfect for starting. Breath + alignment focus.</p>
+            <ul class="ticks">
+              <li>Posture correction</li>
+              <li>Joint-friendly</li>
+              <li>Stress relief</li>
+            </ul>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="class-card" data-tags="strength beginner">
+            <div class="class-card__top">
+              <span class="badge">Strength</span>
+              <span class="duration">50 min</span>
+            </div>
+            <h3>Power Yoga</h3>
+            <p class="muted">Build strength, tone your body, and sweat safely.</p>
+            <ul class="ticks">
+              <li>Core & legs</li>
+              <li>Options for all levels</li>
+              <li>High energy</li>
+            </ul>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="class-card" data-tags="flexibility relax">
+            <div class="class-card__top">
+              <span class="badge">Flexibility</span>
+              <span class="duration">40 min</span>
+            </div>
+            <h3>Deep Stretch</h3>
+            <p class="muted">Hips, hamstrings, shoulders — feel open and light.</p>
+            <ul class="ticks">
+              <li>Mobility focus</li>
+              <li>Hold poses longer</li>
+              <li>Great for desk workers</li>
+            </ul>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="class-card" data-tags="relax">
+            <div class="class-card__top">
+              <span class="badge">Relax</span>
+              <span class="duration">30 min</span>
+            </div>
+            <h3>Yoga Nidra</h3>
+            <p class="muted">Guided relaxation to reset your nervous system.</p>
+            <ul class="ticks">
+              <li>Sleep support</li>
+              <li>No experience needed</li>
+              <li>Very calming</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="note">
+          <strong>Personalized experience:</strong> We keep class sizes small so you get real-time guidance 🙂.
+        </div>
+      </div>
+    </section>
+
+    <!-- Schedule -->
+    <section class="section section--alt" id="schedule">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2>Weekly schedule</h2>
+            <p class="muted">Times shown in your local browser time.</p>
+          </div>
+          <button class="btn btn--ghost" id="copySchedule">Copy Schedule</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" aria-label="Yoga class schedule">
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Time</th>
+                <th>Class</th>
+                <th>Level</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody">
+              <tr>
+                <td>Mon</td>
+                <td data-time="18:30">6:30 PM</td>
+                <td>Gentle Flow</td>
+                <td>Beginner</td>
+              </tr>
+              <tr>
+                <td>Wed</td>
+                <td data-time="19:00">7:00 PM</td>
+                <td>Power Yoga</td>
+                <td>All levels</td>
+              </tr>
+              <tr>
+                <td>Fri</td>
+                <td data-time="18:00">6:00 PM</td>
+                <td>Deep Stretch</td>
+                <td>All levels</td>
+              </tr>
+              <tr>
+                <td>Sun</td>
+                <td data-time="10:00">10:00 AM</td>
+                <td>Yoga Nidra</td>
+                <td>Beginner</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="testimonial">
+          <p>“I joined for weight loss but stayed for the peace of mind. The teacher corrected my posture live — it helped so much.”</p>
+          <span class="muted">— Student review</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2>Simple pricing</h2>
+            <p class="muted">Cancel anytime. Upgrade anytime.</p>
+          </div>
+          <div class="toggle">
+            <span class="muted">Monthly</span>
+            <button class="toggle__btn" id="billingToggle" aria-label="Toggle billing"></button>
+            <span class="muted">Yearly <span class="save">Save 20%</span></span>
+          </div>
+        </div>
+
+        <div class="pricing">
+          <article class="price-card">
+            <h3>Starter</h3>
+            <p class="muted">2 classes/week</p>
+            <div class="price">
+              <span class="price__num" data-month="29" data-year="279">$29</span>
+              <span class="muted" id="starterSuffix">/mo</span>
+            </div>
+            <ul class="ticks">
+              <li>Small group live classes</li>
+              <li>Beginner-friendly</li>
+              <li>Chat support</li>
+            </ul>
+            <a class="btn btn--ghost btn--block" href="#contact">Choose Starter</a>
+          </article>
+
+          <article class="price-card price-card--best">
+            <div class="ribbon">Most Popular</div>
+            <h3>Pro</h3>
+            <p class="muted">Unlimited classes</p>
+            <div class="price">
+              <span class="price__num" data-month="49" data-year="469">$49</span>
+              <span class="muted" id="proSuffix">/mo</span>
+            </div>
+            <ul class="ticks">
+              <li>Unlimited live classes</li>
+              <li>Real-time posture correction</li>
+              <li>Monthly progress check</li>
+            </ul>
+            <a class="btn btn--block" href="#contact">Choose Pro</a>
+          </article>
+
+          <article class="price-card">
+            <h3>1:1 Private</h3>
+            <p class="muted">Personal sessions</p>
+            <div class="price">
+              <span class="price__num" data-month="79" data-year="759">$79</span>
+              <span class="muted" id="privateSuffix">/mo</span>
+            </div>
+            <ul class="ticks">
+              <li>Customized routine</li>
+              <li>Injury-aware modifications</li>
+              <li>Weekly coaching</li>
+            </ul>
+            <a class="btn btn--ghost btn--block" href="#contact">Choose Private</a>
+          </article>
+        </div>
+
+        <div class="note">
+          <strong>Tip:</strong> If you’re confused about 12 months pricing, switch to yearly — it shows the total yearly cost.
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--alt" id="faq">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2>FAQ</h2>
+            <p class="muted">Quick answers before you join.</p>
+          </div>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Do I need to be flexible to start?</summary>
+            <p>No. Yoga makes you flexible over time. We give beginner-friendly options in every class.</p>
+          </details>
+          <details>
+            <summary>What do I need at home?</summary>
+            <p>A mat is enough. If you have a pillow or towel, that’s great too.</p>
+          </details>
+          <details>
+            <summary>How do you correct posture online?</summary>
+            <p>We teach in small groups and give real-time cues after watching your alignment on camera (if you choose to turn it on).</p>
+          </details>
+          <details>
+            <summary>Can I cancel anytime?</summary>
+            <p>Yes. There’s no long-term contract. You can cancel anytime.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container contact">
+        <div class="contact__left">
+          <h2>Join the next class</h2>
+          <p class="muted">Send a message and we’ll reply with available class slots.</p>
+
+          <div class="contact__cards">
+            <div class="mini-card">
+              <strong>WhatsApp</strong>
+              <p class="muted">Fast replies</p>
+              <button class="btn btn--ghost btn--small" id="copyWhatsApp">Copy message</button>
+            </div>
+            <div class="mini-card">
+              <strong>Email</strong>
+              <p class="muted">For details & receipts</p>
+              <button class="btn btn--ghost btn--small" id="copyEmail">Copy email text</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact__right card">
+          <h3>Contact form</h3>
+          <form id="contactForm" class="form">
+            <label>
+              Full name
+              <input type="text" name="name" required placeholder="Your full name"/>
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" required placeholder="you@example.com"/>
+            </label>
+            <label>
+              What are you looking for?
+              <select name="interest" required>
+                <option value="" selected disabled>Select one</option>
+                <option>Free trial</option>
+                <option>Monthly plan</option>
+                <option>Yearly plan</option>
+                <option>Private 1:1</option>
+              </select>
+            </label>
+            <label>
+              Message
+              <textarea name="message" rows="4" required placeholder="Tell us your goal (weight loss, flexibility, stress relief...)"></textarea>
+            </label>
+            <button class="btn btn--block" type="submit">Send</button>
+            <p class="tiny muted" id="contactMsg" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p class="muted">© <span id="year"></span> SereneFlow Yoga • Online small-group classes</p>
+        <a class="muted" href="#home">Back to top ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
